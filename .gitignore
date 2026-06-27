@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# App generated files
+history.json
+analysis.pgn
+captured_now.png
+diag_full.png
+screenshot.png
+
+# Large executables
+stockfish/stockfish-windows-x86-64-avx2.exe
