@@ -62,13 +62,24 @@ graph TD
 
 ---
 
-## 📦 Installation & Setup
+## 📦 Downloads & Installation
 
-### Prerequisites
-*   Windows OS (optimized for UI automation and PyAutoGUI coordinate mapping)
-*   Python 3.12 or higher
+### Option 1: Download Pre-built Executable (No Python Required)
+For most users who just want to run the app without installing Python or setting up developer tools:
+1. Go to the [Releases](../../releases) section on GitHub.
+2. Download the latest `AI-Chess-Assistant-v1.0-Windows.zip`.
+3. Extract the ZIP file to any folder on your computer.
+4. Run `AI-Chess-Assistant.exe`.
 
-### 1. Clone & Install Dependencies
+---
+
+### Option 2: Run from Source Code (For Developers)
+
+#### Prerequisites
+* Windows OS (optimized for UI automation and PyAutoGUI coordinate mapping)
+* Python 3.12 or higher
+
+#### 1. Clone & Install Dependencies
 Clone the repository and install the required library packages:
 ```bash
 git clone https://github.com/yourusername/AI-Chess-Assistant.git
@@ -76,13 +87,15 @@ cd AI-Chess-Assistant
 pip install -r requirements.txt
 ```
 
-### 2. Configure Stockfish Engine
-You will need to download the Stockfish engine binary and place it in the `stockfish/` directory (it is excluded from git due to its large file size):
-*   Download the appropriate Stockfish build from the official [Stockfish Download Page](https://stockfishchess.org/download/).
-*   Place the executable inside the `stockfish/` folder and name it `stockfish-windows-x86-64-avx2.exe` (or update the path in `src/main.py` to point to your executable).
+#### 2. Configure Stockfish Engine
+Place your Stockfish executable inside the `stockfish/` directory named `stockfish-windows-x86-64-avx2.exe`.
 
-### 3. Piece Templates
-Standard transparent chess piece templates must be located in `data/piece_templates/` matching names like `white_pawn.png`, `black_knight.png`, etc. (already pre-loaded in this repository).
+#### 3. Build Executable (`.exe`)
+To build your own standalone `.exe` package and GitHub release ZIP:
+```cmd
+build.bat
+```
+This generates the standalone executable at `dist\AI-Chess-Assistant\AI-Chess-Assistant.exe` and packages it into `AI-Chess-Assistant-v1.0-Windows.zip`.
 
 ---
 

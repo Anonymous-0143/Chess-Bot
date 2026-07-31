@@ -25,5 +25,8 @@ captured_now.png
 diag_full.png
 screenshot.png
 
-# Large executables
+# Large executables and build output
 stockfish/stockfish-windows-x86-64-avx2.exe
+build/
+dist/
+*.zip

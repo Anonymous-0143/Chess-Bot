@@ -20,14 +20,35 @@ class ChessAssistantApp:
         self.app = QApplication(sys.argv)
         self.window = MainWindow()
         
-        self.capturer = ScreenCapturer(output_dir="../screenshots")
+        # Determine the absolute paths for robust loading (handles source & PyInstaller bundle)
+        if getattr(sys, 'frozen', False):
+            base_dir = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(sys.executable)))
+            exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+        else:
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            exe_dir = base_dir
+
+        screenshots_dir = os.path.join(exe_dir, "screenshots")
+        self.capturer = ScreenCapturer(output_dir=screenshots_dir)
         self.board_detector = BoardDetector()
         
-        # Determine the absolute paths for robust loading
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         templates_dir = os.path.join(base_dir, "data", "piece_templates")
-        stockfish_path = os.path.join(base_dir, "stockfish", "stockfish-windows-x86-64-avx2.exe")
-        
+        if not os.path.exists(templates_dir):
+            templates_dir = os.path.join(exe_dir, "data", "piece_templates")
+
+        stockfish_exe_name = "stockfish-windows-x86-64-avx2.exe"
+        possible_stockfish_paths = [
+            os.path.join(base_dir, "stockfish", stockfish_exe_name),
+            os.path.join(exe_dir, "stockfish", stockfish_exe_name),
+            os.path.join(base_dir, stockfish_exe_name),
+            os.path.join(exe_dir, stockfish_exe_name),
+        ]
+        stockfish_path = possible_stockfish_paths[0]
+        for p in possible_stockfish_paths:
+            if os.path.exists(p):
+                stockfish_path = p
+                break
+
         self.piece_detector = PieceDetector(templates_dir=templates_dir)
         self.fen_generator = FENGenerator()
         self.engine = StockfishEngine(stockfish_path=stockfish_path)
@@ -304,9 +325,13 @@ class ChessAssistantApp:
             QMessageBox.information(self.window, "Info", "No analysis history to save.")
             return
             
-        base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        json_path = os.path.join(base_dir, "history.json")
-        pgn_path = os.path.join(base_dir, "analysis.pgn")
+        if getattr(sys, 'frozen', False):
+            exe_dir = os.path.dirname(os.path.abspath(sys.executable))
+        else:
+            exe_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            
+        json_path = os.path.join(exe_dir, "history.json")
+        pgn_path = os.path.join(exe_dir, "analysis.pgn")
         
         # Save JSON
         with open(json_path, "w") as f:
